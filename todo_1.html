@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDo App v1 - Semaine 1</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; }
+        input { width: 70%; padding: 10px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; cursor: pointer; }
+        ul { list-style: none; padding: 0; }
+        li { padding: 10px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; }
+        .delete { background: #dc3545; padding: 5px 10px; }
+    </style>
+</head>
+<body>
+    <h1>Ma ToDo List (v1 - Local Storage)</h1>
+    <input type="text" id="taskInput" placeholder="Ajouter une tâche...">
+    <button onclick="addTask()">Ajouter</button>
+    <ul id="taskList"></ul>
+
+    <script>
+        // Fonction pour charger les tâches depuis localStorage
+        function loadTasks() {
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            const list = document.getElementById('taskList');
+            list.innerHTML = '';
+            tasks.forEach((task, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${task}</span> <button class="delete" onclick="deleteTask(${index})">Supprimer</button>`;
+                list.appendChild(li);
+            });
+        }
+
+        // Ajouter tâche
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const task = input.value.trim();
+            if (task) {
+                const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+                tasks.push(task);
+                localStorage.setItem('tasks', JSON.stringify(tasks));
+                input.value = '';
+                loadTasks();
+            }
+        }
+
+        // Supprimer tâche
+        function deleteTask(index) {
+            const tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+            tasks.splice(index, 1);
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+            loadTasks();
+        }
+
+        // Chargement initial
+        loadTasks();
+
+        // Ajout avec Enter
+        document.getElementById('taskInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') addTask();
+        });
+    </script>
+</body>
+</html>
