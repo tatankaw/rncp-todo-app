@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Emojis Tatankaw FINAL</title>
+    <style>
+        body { font-family: Arial; margin: 40px; background: #f0f8ff; }
+        .pair { margin: 10px 0; padding: 15px; background: white; border-radius: 10px; }
+        .emoji { font-size: 3em; margin-right: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Unicode 128512 à 129535</h1>
+    <h2>Affichage caractères Unicode</h2>
+    <div id="codes"></div>
+    
+    <script>
+        const cible = document.getElementById('codes');
+    for(let i = 128512; i <= 129535; i++) {
+        cible.innerHTML += '<div>Code ' + i + ' = &#' + i + ';</div>';
+    }
+    </script>
+</body>
+</html>
